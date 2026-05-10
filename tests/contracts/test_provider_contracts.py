@@ -1,9 +1,9 @@
 from typing import Optional, Set
 
-from wikiops_sdk.compat import PROVIDER_API_VERSION
-from wikiops_sdk.contracts.provider import DocumentProvider, ProviderSettings
-from wikiops_sdk.domain.context import ExecutionContext
-from wikiops_sdk.domain.models import (
+from docops_sdk.compat import PROVIDER_API_VERSION
+from docops_sdk.contracts.provider import DocumentProvider, ProviderSettings
+from docops_sdk.domain.context import ExecutionContext
+from docops_sdk.domain.models import (
     Asset,
     AssetRef,
     AssetRefKind,
@@ -13,7 +13,7 @@ from wikiops_sdk.domain.models import (
     ProviderCapability,
     PutAssetOperation,
 )
-from wikiops_sdk.domain.results import ApplyResult
+from docops_sdk.domain.results import ApplyResult
 
 
 def test_provider_settings_default_api_version() -> None:

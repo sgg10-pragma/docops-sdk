@@ -1,15 +1,15 @@
 from typing import Set
 
-from wikiops_sdk.compat import PLUGIN_API_VERSION
-from wikiops_sdk.contracts.plugin import (
+from docops_sdk.compat import PLUGIN_API_VERSION
+from docops_sdk.contracts.plugin import (
     DocumentationPlugin,
     PluginConfigModel,
     PluginInputModel,
     PluginManifest,
 )
-from wikiops_sdk.contracts.resources import PluginResourceProvider
-from wikiops_sdk.domain.context import ExecutionContext
-from wikiops_sdk.domain.models import ChangeSet, ProviderCapability
+from docops_sdk.contracts.resources import PluginResourceProvider
+from docops_sdk.domain.context import ExecutionContext
+from docops_sdk.domain.models import ChangeSet, ProviderCapability
 
 
 def test_plugin_manifest_defaults_without_api_version() -> None:
@@ -60,7 +60,7 @@ def test_plugin_manifest_resolved_version_strict_requires_explicit() -> None:
         version="0.1.0",
         description="Demo plugin",
     )
-    import wikiops_sdk.compat as compat
+    import docops_sdk.compat as compat
 
     try:
         manifest.resolved_plugin_api_version(strict=True)

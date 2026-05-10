@@ -6,16 +6,16 @@ from __future__ import annotations
 import argparse
 from importlib.metadata import version as distribution_version
 
-from wikiops_sdk import (
+from docops_sdk import (
     PLUGIN_API_VERSION,
     ensure_plugin_api_compatible,
     ensure_python_compatible,
     is_provider_api_compatible,
     resolve_plugin_api_version,
 )
-from wikiops_sdk.compat import PLUGIN_ENTRYPOINT_GROUP, PROVIDER_ENTRYPOINT_GROUP
-from wikiops_sdk.contracts import PluginManifest, ProviderSettings
-from wikiops_sdk.domain import (
+from docops_sdk.compat import PLUGIN_ENTRYPOINT_GROUP, PROVIDER_ENTRYPOINT_GROUP
+from docops_sdk.contracts import PluginManifest, ProviderSettings
+from docops_sdk.domain import (
     ChangeSet,
     CreateDocumentOperation,
     DocumentRef,

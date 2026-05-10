@@ -1,6 +1,6 @@
 """Public SDK exports for contracts, domain models, and compatibility helpers."""
 
-from wikiops_sdk.compat import (
+from docops_sdk.compat import (
     DEFAULT_COMPATIBILITY_POLICY,
     MIN_SUPPORTED_PYTHON,
     PLUGIN_API_VERSION,

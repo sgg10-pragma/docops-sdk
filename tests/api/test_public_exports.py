@@ -1,12 +1,12 @@
-import wikiops_sdk
-import wikiops_sdk.compat as compat
-import wikiops_sdk.contracts as contracts
-import wikiops_sdk.domain as domain
+import docops_sdk
+import docops_sdk.compat as compat
+import docops_sdk.contracts as contracts
+import docops_sdk.domain as domain
 
 
 def test_top_level_exports_match_module_attributes() -> None:
-    for name in wikiops_sdk.__all__:
-        assert hasattr(wikiops_sdk, name)
+    for name in docops_sdk.__all__:
+        assert hasattr(docops_sdk, name)
 
 
 def test_contracts_exports_match_module_attributes() -> None:

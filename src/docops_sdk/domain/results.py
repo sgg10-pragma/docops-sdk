@@ -3,7 +3,7 @@ from typing import Optional, List
 
 from pydantic import BaseModel, Field
 
-from wikiops_sdk.domain.models import AssetRef, DocumentRef, DocumentVersion
+from docops_sdk.domain.models import AssetRef, DocumentRef, DocumentVersion
 
 
 class OperationStatus(str, Enum):
