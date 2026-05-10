@@ -1,8 +1,8 @@
-# wikiops-sdk
+# docops-sdk
 
-`wikiops-sdk` is the public SDK for the WikiOps ecosystem.
+`docops-sdk` is the public SDK for the DocOps ecosystem.
 
-It defines the shared language used by the WikiOps host, documentation plugins, and document providers. The package is intentionally small and focused: it provides portable domain models, public extension contracts, and compatibility rules, but it does not implement orchestration, a CLI, concrete providers, or concrete plugins.
+It defines the shared language used by the DocOps host, documentation plugins, and document providers. The package is intentionally small and focused: it provides portable domain models, public extension contracts, and compatibility rules, but it does not implement orchestration, a CLI, concrete providers, or concrete plugins.
 
 ## What This Repository Contains
 
@@ -14,7 +14,7 @@ It defines the shared language used by the WikiOps host, documentation plugins, 
 
 ## What This Repository Does Not Contain
 
-- The WikiOps host application.
+- The DocOps host application.
 - A CLI.
 - A scheduler or orchestrator.
 - Provider implementations such as Azure DevOps Wiki or Confluence.
@@ -31,7 +31,7 @@ The SDK is the stable contract layer in the middle.
 
 ## Why This Exists
 
-WikiOps treats documentation as code. The long-term goal is to automate how Markdown-based documentation is read, transformed, generated, and persisted across multiple wiki systems while keeping business logic, provider infrastructure, and orchestration decoupled.
+DocOps treats documentation as code. The long-term goal is to automate how Markdown-based documentation is read, transformed, generated, and persisted across multiple wiki systems while keeping business logic, provider infrastructure, and orchestration decoupled.
 
 This SDK gives all participants a common model for concepts such as:
 
@@ -45,7 +45,7 @@ This SDK gives all participants a common model for concepts such as:
 ## Repository Layout
 
 ```text
-src/wikiops_sdk/
+src/docops_sdk/
   compat.py
   contracts/
   domain/
@@ -97,19 +97,33 @@ For host authors:
 The top-level package mainly exposes compatibility helpers:
 
 ```python
-from wikiops_sdk import ensure_plugin_api_compatible
+from docops_sdk import ensure_plugin_api_compatible
 ```
 
 Contracts and domain models are intentionally imported from subpackages:
 
 ```python
-from wikiops_sdk.contracts import DocumentationPlugin, DocumentProvider, PluginManifest
-from wikiops_sdk.domain import ChangeSet, DocumentRef, ExecutionContext
+from docops_sdk.contracts import DocumentationPlugin, DocumentProvider, PluginManifest
+from docops_sdk.domain import ChangeSet, DocumentRef, ExecutionContext
 ```
+
+## Installation
+
+Install from a locally built wheel or from the GitHub repository URL:
+
+```bash
+# From a built wheel
+pip install dist/docops_sdk-1.0.0-py3-none-any.whl
+
+# From GitHub (requires network access)
+pip install git+https://github.com/sgg10-pragma/docops-sdk.git
+```
+
+Note: no auto-publish CI exists; there is no release on PyPI. Versioning is manual via `pyproject.toml`.
 
 ## Host Documentation
 
-This repository documents the SDK only. The WikiOps host application should maintain its own documentation for orchestration, runtime loading, command-line workflows, and deployment concerns.
+This repository documents the SDK only. The DocOps host application should maintain its own documentation for orchestration, runtime loading, command-line workflows, and deployment concerns.
 
 ## Status
 

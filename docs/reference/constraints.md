@@ -144,9 +144,9 @@ The host should validate capability requirements before execution.
 
 When in doubt, these are the authoritative sources of truth:
 
-- `src/wikiops_sdk/compat.py`
-- `src/wikiops_sdk/contracts/`
-- `src/wikiops_sdk/domain/`
+- `src/docops_sdk/compat.py`
+- `src/docops_sdk/contracts/`
+- `src/docops_sdk/domain/`
 - `tests/`
 
 The tests are especially valuable because they encode the expected behavior of the current public API.

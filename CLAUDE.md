@@ -4,8 +4,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Identity
 
-- Repository directory is `docops-sdk`, but the **distributed package is `wikiops-sdk`** and the **importable module is `wikiops_sdk`**. Do not rename one to match the other; the divergence is intentional.
+- The package name (`docops-sdk`), importable module (`docops_sdk`), and repository directory (`docops-sdk`) are now aligned.
 - This is a **pure SDK / contract library**. It deliberately ships no host, no CLI, no orchestrator, and no concrete plugin or provider implementations. If a task seems to require any of those, push back — they belong in downstream repos.
+- Versioning is manual: bump `version` in `pyproject.toml`. No tag-driven CI publish exists; there is no auto-publish workflow.
+- `DOCOPS_SDK_STRICT_COMPAT` is the env var controlling strict compatibility mode.
 
 ## Common Commands
 
@@ -30,12 +32,12 @@ poetry build
 python -m twine check dist/*
 
 # Smoke-test the built wheel against the public API surface
-python scripts/smoke_test_sdk.py --expected-distribution-version "$(poetry version -s)"
+poetry run python scripts/smoke_test_sdk.py --expected-distribution-version "$(poetry version -s)"
 ```
 
 There is **no linter and no formatter wired into the project** — do not invent `ruff`/`black`/`mypy` invocations. Match the existing style by reading neighbors.
 
-CI (`.github/workflows/ci.yml`) runs the test suite on Python 3.10/3.11/3.12 plus the build/smoke-test pipeline. The release pipeline (`release.yml`) publishes to TestPyPI then PyPI on `v*` tags using trusted publishing; `scripts/check_release_version.py` enforces that the tag matches `pyproject.toml`'s version.
+CI (`.github/workflows/ci.yml`) runs the test suite on Python 3.10/3.11/3.12 plus the build/smoke-test pipeline. There is no release pipeline; publishing is a manual operation.
 
 ## Architecture (Big Picture)
 
@@ -50,21 +52,21 @@ Plugins **plan** (emit `ChangeSet`s). Providers **persist** (apply `ChangeSet`s 
 
 Three top-level subpackages, each with a focused responsibility:
 
-### `wikiops_sdk.compat` — versioning & compatibility
+### `docops_sdk.compat` — versioning & compatibility
 
 - `SDK_VERSION`, `PLUGIN_API_VERSION`, `PROVIDER_API_VERSION` are the canonical constants.
-- `PLUGIN_ENTRYPOINT_GROUP = "wikiops.plugins"`, `PROVIDER_ENTRYPOINT_GROUP = "wikiops.providers"` — the SDK does **not** perform discovery; it only owns the group names.
+- `PLUGIN_ENTRYPOINT_GROUP = "docops.plugins"`, `PROVIDER_ENTRYPOINT_GROUP = "docops.providers"` — the SDK does **not** perform discovery; it only owns the group names.
 - Compatibility policy is `Literal["same_major", "exact"]`, default `"same_major"`.
-- Strict mode is gated by env var `WIKIOPS_SDK_STRICT_COMPAT`. In non-strict mode, omitted plugin/provider API versions resolve to the current SDK constants; in strict mode they raise `InvalidVersionError`.
+- Strict mode is gated by env var `DOCOPS_SDK_STRICT_COMPAT`. In non-strict mode, omitted plugin/provider API versions resolve to the current SDK constants; in strict mode they raise `InvalidVersionError`.
 - Hierarchy: `CompatibilityError` ← `{InvalidVersionError, PluginAPIIncompatibleError, ProviderAPIIncompatibleError, PythonRuntimeIncompatibleError}`. Use these subclasses, don't raise the base.
 
-### `wikiops_sdk.contracts` — extension protocols
+### `docops_sdk.contracts` — extension protocols
 
 - `DocumentationPlugin`, `DocumentProvider`, `PluginResourceProvider` are `@runtime_checkable` `Protocol`s, **not ABCs**. Extensions implement the shape; the SDK provides no base class behavior or lifecycle hooks.
 - `PluginManifest`, `PluginConfigModel`, `PluginInputModel`, `ProviderSettings` are Pydantic v2 models.
 - `PluginManifest.for_current_api(...)` is the convenience constructor that pins `plugin_api_version` to the current SDK.
 
-### `wikiops_sdk.domain` — provider-agnostic data
+### `docops_sdk.domain` — provider-agnostic data
 
 - `Operation` is a **discriminated union** keyed by `operation` field: `put_asset | create_document | update_document | create_child_document`. When adding/modifying ops, preserve the `Literal[...]` discriminator and update `Operation`'s `Annotated[Union[...], Field(discriminator="operation")]`.
 - `AssetSource` is a discriminated union keyed by `kind`: `plugin_resource | local_file`. Same pattern as `Operation`.
@@ -75,12 +77,12 @@ Three top-level subpackages, each with a focused responsibility:
 
 ## Public API Discipline
 
-The `__all__` list in `src/wikiops_sdk/__init__.py` only re-exports compat helpers. Contracts and domain models are imported from their subpackages:
+The `__all__` list in `src/docops_sdk/__init__.py` only re-exports compat helpers. Contracts and domain models are imported from their subpackages:
 
 ```python
-from wikiops_sdk import ensure_plugin_api_compatible
-from wikiops_sdk.contracts import DocumentationPlugin, DocumentProvider, PluginManifest
-from wikiops_sdk.domain import ChangeSet, DocumentRef, ExecutionContext
+from docops_sdk import ensure_plugin_api_compatible
+from docops_sdk.contracts import DocumentationPlugin, DocumentProvider, PluginManifest
+from docops_sdk.domain import ChangeSet, DocumentRef, ExecutionContext
 ```
 
 If you add a new public symbol:
@@ -94,7 +96,7 @@ If you add a new public symbol:
 ## Testing Conventions
 
 - Tests live under `tests/` and mirror the source layout (`tests/compat/`, `tests/contracts/`, `tests/domain/`, `tests/api/`).
-- `tests/conftest.py` puts `src/` on `sys.path` and **autouses a fixture that clears `WIKIOPS_SDK_STRICT_COMPAT`** — never set that env var directly in a test; pass `strict=True/False` as a kwarg or use `monkeypatch`.
+- `tests/conftest.py` puts `src/` on `sys.path` and **autouses a fixture that clears `DOCOPS_SDK_STRICT_COMPAT`** — never set that env var directly in a test; pass `strict=True/False` as a kwarg or use `monkeypatch`.
 - Coverage is branch-mode and gated at 90%. New code paths need tests, including the failure branches of the compat error hierarchy.
 - The test suite doubles as the executable spec for the public API. When changing semantics, update tests **first** to reflect the new contract.
 
@@ -112,6 +114,6 @@ When you change the public surface or its semantics, update the corresponding `d
 
 ## Versioning & Releases
 
-- `pyproject.toml` `version` is the source of truth. Release tags must be `v<version>` exactly — `scripts/check_release_version.py` enforces this in CI.
+- `pyproject.toml` `version` is the source of truth. Bump manually when cutting a release.
 - Bumping `PLUGIN_API_VERSION` or `PROVIDER_API_VERSION` is a contract change; under the default `same_major` policy a major bump invalidates all existing plugins/providers. Treat it accordingly.
-- Releases publish to TestPyPI first, smoke-test on Python 3.10 and 3.12, then publish to PyPI. Trusted publishing is configured — no API tokens.
+- No auto-publish pipeline exists. Install from a locally built wheel or from the GitHub repository URL.

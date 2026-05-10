@@ -1,10 +1,10 @@
-# `wikiops_sdk.contracts`
+# `docops_sdk.contracts`
 
 The contracts package defines the public extension interfaces for plugins, providers, and plugin-owned bundled resources.
 
 ## Re-Exported Public Surface
 
-`wikiops_sdk.contracts` exposes:
+`docops_sdk.contracts` exposes:
 
 - `DocumentationPlugin`
 - `DocumentProvider`
@@ -37,11 +37,11 @@ Convenience API:
 Recommended usage:
 
 ```python
-from wikiops_sdk.contracts import PluginManifest
-from wikiops_sdk.domain import ProviderCapability
+from docops_sdk.contracts import PluginManifest
+from docops_sdk.domain import ProviderCapability
 
 manifest = PluginManifest.for_current_api(
-    plugin_id="wikiops.example",
+    plugin_id="acme.example",
     display_name="Example Plugin",
     version="0.1.0",
     description="Example planning plugin.",
@@ -135,7 +135,7 @@ The SDK provides only the minimum base Pydantic models needed to describe config
 
 ### Compatibility Is Adjacent, Not Automatic
 
-Contracts may carry version data, but compatibility validation should still be performed through `wikiops_sdk.compat`.
+Contracts may carry version data, but compatibility validation should still be performed through `docops_sdk.compat`.
 
 ## Related Documentation
 

@@ -20,7 +20,7 @@ A provider is not responsible for deciding what content should change. That deci
 
 ## The Main Contract
 
-Providers implement the `DocumentProvider` protocol from `wikiops_sdk.contracts`.
+Providers implement the `DocumentProvider` protocol from `docops_sdk.contracts`.
 
 The protocol expects:
 
@@ -38,8 +38,8 @@ The protocol expects:
 ## Minimal Provider Example
 
 ```python
-from wikiops_sdk.contracts import DocumentProvider, ProviderSettings
-from wikiops_sdk.domain import (
+from docops_sdk.contracts import DocumentProvider, ProviderSettings
+from docops_sdk.domain import (
     ApplyResult,
     AppliedOperationResult,
     Asset,

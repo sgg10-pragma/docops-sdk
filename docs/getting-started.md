@@ -2,7 +2,7 @@
 
 ## Purpose
 
-`wikiops-sdk` provides the shared language for the WikiOps ecosystem.
+`docops-sdk` provides the shared language for the DocOps ecosystem.
 
 If you are building any of the following, this is the package you consume:
 
@@ -14,16 +14,16 @@ If you are building any of the following, this is the package you consume:
 
 The SDK is organized into three main surfaces:
 
-- `wikiops_sdk.compat`
+- `docops_sdk.compat`
   - compatibility constants
   - version parsing and validation helpers
   - strict compatibility mode support
   - Python runtime checks
-- `wikiops_sdk.contracts`
+- `docops_sdk.contracts`
   - public protocols for plugins and providers
   - resource access protocol for plugin-owned bundled files
   - manifest, config, input, and settings models
-- `wikiops_sdk.domain`
+- `docops_sdk.domain`
   - provider-agnostic document and reference models
   - execution context model
   - mutation operations and change sets
@@ -43,7 +43,7 @@ The SDK intentionally avoids runtime concerns that belong in the host:
 ## Package Layout
 
 ```text
-wikiops_sdk/
+docops_sdk/
   __init__.py
   compat.py
   contracts/
@@ -63,14 +63,14 @@ wikiops_sdk/
 Use the top-level package for compatibility helpers only:
 
 ```python
-from wikiops_sdk import ensure_plugin_api_compatible
+from docops_sdk import ensure_plugin_api_compatible
 ```
 
 Use subpackages for contracts and models:
 
 ```python
-from wikiops_sdk.contracts import DocumentationPlugin, PluginManifest
-from wikiops_sdk.domain import ChangeSet, DocumentRef, ExecutionContext
+from docops_sdk.contracts import DocumentationPlugin, PluginManifest
+from docops_sdk.domain import ChangeSet, DocumentRef, ExecutionContext
 ```
 
 This keeps imports explicit and aligned with the intended API boundaries.
@@ -82,7 +82,7 @@ Current SDK requirements:
 - Python `>=3.10,<4.0`
 - Pydantic v2
 
-The SDK also exposes `MIN_SUPPORTED_PYTHON` and runtime helpers through `wikiops_sdk.compat`.
+The SDK also exposes `MIN_SUPPORTED_PYTHON` and runtime helpers through `docops_sdk.compat`.
 
 ## Development Workflow
 

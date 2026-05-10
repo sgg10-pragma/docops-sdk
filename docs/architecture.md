@@ -1,14 +1,14 @@
 # Architecture
 
-## WikiOps Ecosystem Overview
+## DocOps Ecosystem Overview
 
-The WikiOps ecosystem is split into separate concerns:
+The DocOps ecosystem is split into separate concerns:
 
-- `wikiops-sdk`
+- `docops-sdk`
   - public contracts
   - portable domain models
   - compatibility rules
-- `wikiops` host
+- `docops` host
   - orchestration
   - extension discovery and loading
   - execution lifecycle management
@@ -92,7 +92,7 @@ This means:
 
 ## Public Module Map
 
-### `wikiops_sdk.compat`
+### `docops_sdk.compat`
 
 Defines version and compatibility rules for:
 
@@ -102,7 +102,7 @@ Defines version and compatibility rules for:
 - Python runtime compatibility
 - strict versus non-strict compatibility behavior
 
-### `wikiops_sdk.contracts`
+### `docops_sdk.contracts`
 
 Defines extension contracts:
 
@@ -111,7 +111,7 @@ Defines extension contracts:
 - `PluginResourceProvider`
 - associated manifest, config, input, and settings models
 
-### `wikiops_sdk.domain`
+### `docops_sdk.domain`
 
 Defines provider-agnostic shared data models:
 
@@ -124,8 +124,8 @@ Defines provider-agnostic shared data models:
 
 The SDK reserves these entry point groups:
 
-- `wikiops.plugins`
-- `wikiops.providers`
+- `docops.plugins`
+- `docops.providers`
 
 The SDK does not perform discovery itself. It only centralizes the canonical group names so the host and extensions do not rely on duplicated string literals.
 
