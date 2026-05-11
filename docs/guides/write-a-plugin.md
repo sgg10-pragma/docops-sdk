@@ -22,7 +22,7 @@ A plugin should not:
 
 ## The Main Contract
 
-Plugins implement the `DocumentationPlugin` protocol from `wikiops_sdk.contracts`.
+Plugins implement the `DocumentationPlugin` protocol from `docops_sdk.contracts`.
 
 The protocol expects:
 
@@ -38,14 +38,14 @@ The protocol expects:
 ```python
 from pydantic import Field
 
-from wikiops_sdk.contracts import (
+from docops_sdk.contracts import (
     DocumentationPlugin,
     PluginConfigModel,
     PluginInputModel,
     PluginManifest,
     PluginResourceProvider,
 )
-from wikiops_sdk.domain import (
+from docops_sdk.domain import (
     ChangeSet,
     CreateChildDocumentOperation,
     ExecutionContext,
@@ -63,7 +63,7 @@ class TeamDocsInput(PluginInputModel):
 
 class TeamDocsPlugin:
     manifest = PluginManifest.for_current_api(
-        plugin_id="wikiops.team-docs",
+        plugin_id="acme.team-docs",
         display_name="Team Docs",
         version="0.1.0",
         description="Plans a child page for a team.",
@@ -100,7 +100,7 @@ class TeamDocsPlugin:
                     child_title=f"{team_name} Overview",
                     child_content=(
                         f"# {team_name} Overview\n\n"
-                        "This page was planned by a WikiOps plugin."
+                        "This page was planned by a DocOps plugin."
                     ),
                 )
             ],
@@ -208,10 +208,10 @@ Plugins can attach planning metadata to a `ChangeSet`.
 Example:
 
 ```python
-from wikiops_sdk.domain import ChangeSet, NoteMessage, WarningMessage
+from docops_sdk.domain import ChangeSet, NoteMessage, WarningMessage
 
 changeset = ChangeSet(
-    plugin_id="wikiops.team-docs",
+    plugin_id="acme.team-docs",
     warnings=[
         WarningMessage(
             code="MISSING_TEAM_OWNER",

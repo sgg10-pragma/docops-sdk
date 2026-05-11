@@ -8,36 +8,36 @@ The SDK deliberately exposes different surfaces from different import paths.
 
 ### Top-Level Package
 
-Use `wikiops_sdk` for compatibility helpers and constants.
+Use `docops_sdk` for compatibility helpers and constants.
 
 - [`top-level.md`](top-level.md)
 
 ### Contracts Package
 
-Use `wikiops_sdk.contracts` for public extension contracts.
+Use `docops_sdk.contracts` for public extension contracts.
 
 - [`contracts.md`](contracts.md)
 
 ### Domain Package
 
-Use `wikiops_sdk.domain` for provider-agnostic shared models.
+Use `docops_sdk.domain` for provider-agnostic shared models.
 
 - [`domain.md`](domain.md)
 
 ### Compatibility Module
 
-Use `wikiops_sdk.compat` for detailed compatibility behavior and exception types.
+Use `docops_sdk.compat` for detailed compatibility behavior and exception types.
 
 - [`compat.md`](compat.md)
 
 ## Recommended Imports
 
 ```python
-from wikiops_sdk import ensure_plugin_api_compatible
-from wikiops_sdk.contracts import DocumentationPlugin, DocumentProvider, PluginManifest
-from wikiops_sdk.domain import ChangeSet, DocumentRef, ExecutionContext
+from docops_sdk import ensure_plugin_api_compatible
+from docops_sdk.contracts import DocumentationPlugin, DocumentProvider, PluginManifest
+from docops_sdk.domain import ChangeSet, DocumentRef, ExecutionContext
 ```
 
 ## Important Note
 
-The top-level package does not re-export the full contracts and domain surface. That is intentional. If you need plugin/provider contracts or domain models, import them from `wikiops_sdk.contracts` and `wikiops_sdk.domain`.
+The top-level package does not re-export the full contracts and domain surface. That is intentional. If you need plugin/provider contracts or domain models, import them from `docops_sdk.contracts` and `docops_sdk.domain`.

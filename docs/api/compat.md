@@ -1,6 +1,6 @@
-# `wikiops_sdk.compat`
+# `docops_sdk.compat`
 
-`wikiops_sdk.compat` centralizes compatibility rules, version parsing, strict mode behavior, and compatibility-related exceptions.
+`docops_sdk.compat` centralizes compatibility rules, version parsing, strict mode behavior, and compatibility-related exceptions.
 
 ## Constants
 
@@ -22,15 +22,15 @@ Current provider API version expected by the SDK.
 
 ### `PLUGIN_ENTRYPOINT_GROUP`
 
-Canonical entry point group for plugins: `wikiops.plugins`.
+Canonical entry point group for plugins: `docops.plugins`.
 
 ### `PROVIDER_ENTRYPOINT_GROUP`
 
-Canonical entry point group for providers: `wikiops.providers`.
+Canonical entry point group for providers: `docops.providers`.
 
 ### `STRICT_COMPAT_MODE_ENV`
 
-Environment variable name used to enable strict compatibility mode.
+Environment variable name used to enable strict compatibility mode: `DOCOPS_SDK_STRICT_COMPAT`.
 
 ### `MIN_SUPPORTED_PYTHON`
 
@@ -75,7 +75,7 @@ Parses a semantic API version in `major.minor.patch` format.
 Example:
 
 ```python
-from wikiops_sdk.compat import parse_api_version
+from docops_sdk.compat import parse_api_version
 
 major, minor, patch = parse_api_version("1.2.3")
 ```
@@ -86,7 +86,7 @@ major, minor, patch = parse_api_version("1.2.3")
 
 Returns whether strict compatibility mode is enabled.
 
-If `raw_value` is omitted, the helper reads `WIKIOPS_SDK_STRICT_COMPAT` from the environment.
+If `raw_value` is omitted, the helper reads `DOCOPS_SDK_STRICT_COMPAT` from the environment.
 
 ### `resolve_plugin_api_version(...)`
 
@@ -142,7 +142,7 @@ Raises `PythonRuntimeIncompatibleError` if the runtime is unsupported.
 ### Validate A Plugin In CI
 
 ```python
-from wikiops_sdk.compat import ensure_plugin_api_compatible
+from docops_sdk.compat import ensure_plugin_api_compatible
 
 ensure_plugin_api_compatible(plugin.manifest.plugin_api_version, strict=True)
 ```
@@ -150,7 +150,7 @@ ensure_plugin_api_compatible(plugin.manifest.plugin_api_version, strict=True)
 ### Allow Omitted Version During Local Development
 
 ```python
-from wikiops_sdk.compat import resolve_plugin_api_version
+from docops_sdk.compat import resolve_plugin_api_version
 
 effective_version = resolve_plugin_api_version(None, strict=False)
 ```
@@ -158,7 +158,7 @@ effective_version = resolve_plugin_api_version(None, strict=False)
 ### Validate Python Runtime
 
 ```python
-from wikiops_sdk.compat import ensure_python_compatible
+from docops_sdk.compat import ensure_python_compatible
 
 ensure_python_compatible()
 ```

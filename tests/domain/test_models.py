@@ -1,7 +1,7 @@
 import pytest
 from pydantic import TypeAdapter, ValidationError
 
-from wikiops_sdk.domain.models import (
+from docops_sdk.domain.models import (
     Asset,
     AssetDefinition,
     AssetPathBase,

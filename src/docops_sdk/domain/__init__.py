@@ -1,7 +1,7 @@
 """Public domain models for context, operations, and execution results."""
 
-from wikiops_sdk.domain.context import ExecutionContext
-from wikiops_sdk.domain.models import (
+from docops_sdk.domain.context import ExecutionContext
+from docops_sdk.domain.models import (
     Asset,
     AssetDefinition,
     AssetPathBase,
@@ -28,7 +28,7 @@ from wikiops_sdk.domain.models import (
     UpdateDocumentOperation,
     WarningMessage,
 )
-from wikiops_sdk.domain.results import AppliedOperationResult, ApplyResult, OperationStatus
+from docops_sdk.domain.results import AppliedOperationResult, ApplyResult, OperationStatus
 
 __all__ = [
     "AppliedOperationResult",

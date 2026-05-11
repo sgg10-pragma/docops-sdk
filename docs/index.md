@@ -1,6 +1,6 @@
-# WikiOps SDK Documentation
+# DocOps SDK Documentation
 
-This documentation describes the current implementation of `wikiops-sdk` and the design intentions behind it.
+This documentation describes the current implementation of `docops-sdk` and the design intentions behind it.
 
 It is written for:
 
@@ -11,7 +11,7 @@ It is written for:
 
 ## What The SDK Is
 
-`wikiops-sdk` is the contract layer of the WikiOps ecosystem.
+`docops-sdk` is the contract layer of the DocOps ecosystem.
 
 It defines:
 
@@ -32,7 +32,7 @@ It does not define:
 ### Conceptual Documentation
 
 - [`getting-started.md`](getting-started.md): package purpose, structure, and reading strategy
-- [`architecture.md`](architecture.md): how the SDK fits into the WikiOps ecosystem
+- [`architecture.md`](architecture.md): how the SDK fits into the DocOps ecosystem
 - [`concepts.md`](concepts.md): the shared vocabulary of the SDK
 - [`compatibility.md`](compatibility.md): versioning, strict mode, and compatibility helpers
 

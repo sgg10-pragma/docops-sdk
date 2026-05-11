@@ -13,4 +13,4 @@ if str(SRC_DIR) not in sys.path:
 
 @pytest.fixture(autouse=True)
 def clear_strict_compat_env(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.delenv("WIKIOPS_SDK_STRICT_COMPAT", raising=False)
+    monkeypatch.delenv("DOCOPS_SDK_STRICT_COMPAT", raising=False)

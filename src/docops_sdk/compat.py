@@ -8,15 +8,15 @@ import sys
 from importlib.metadata import PackageNotFoundError, version as distribution_version
 from typing import Final, Literal, Type
 
-SDK_DISTRIBUTION: Final[str] = "wikiops-sdk"
+SDK_DISTRIBUTION: Final[str] = "docops-sdk"
 LOCAL_SDK_VERSION_FALLBACK: Final[str] = "0.0.0+local"
 
 PLUGIN_API_VERSION: Final[str] = "1.0.0"
 PROVIDER_API_VERSION: Final[str] = "1.0.0"
 
-PLUGIN_ENTRYPOINT_GROUP: Final[str] = "wikiops.plugins"
-PROVIDER_ENTRYPOINT_GROUP: Final[str] = "wikiops.providers"
-STRICT_COMPAT_MODE_ENV: Final[str] = "WIKIOPS_SDK_STRICT_COMPAT"
+PLUGIN_ENTRYPOINT_GROUP: Final[str] = "docops.plugins"
+PROVIDER_ENTRYPOINT_GROUP: Final[str] = "docops.providers"
+STRICT_COMPAT_MODE_ENV: Final[str] = "DOCOPS_SDK_STRICT_COMPAT"
 
 _STRICT_TRUE_VALUES: Final[frozenset[str]] = frozenset({"1", "true", "yes", "on"})
 _STRICT_FALSE_VALUES: Final[frozenset[str]] = frozenset(

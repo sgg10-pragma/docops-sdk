@@ -26,7 +26,7 @@ The host and plugins should not need to know how every provider identifies docum
 ### Example: ID-Based Reference
 
 ```python
-from wikiops_sdk.domain import DocumentRef, RefKind
+from docops_sdk.domain import DocumentRef, RefKind
 
 ref = DocumentRef(
     provider="azure-devops",
@@ -79,12 +79,12 @@ At the moment, the built-in content format is `DocumentFormat.MARKDOWN`.
 ### Example
 
 ```python
-from wikiops_sdk.domain import Document, DocumentFormat
+from docops_sdk.domain import Document, DocumentFormat
 
 document = Document(
     ref=ref,
     title="Platform Runbook",
-    content="# Platform Runbook\n\nThis page is managed by WikiOps.",
+    content="# Platform Runbook\n\nThis page is managed by DocOps.",
     format=DocumentFormat.MARKDOWN,
 )
 ```
@@ -222,14 +222,14 @@ The host can treat a `ChangeSet` as a plan that can be:
 ### Example
 
 ```python
-from wikiops_sdk.domain import ChangeSet, CreateDocumentOperation
+from docops_sdk.domain import ChangeSet, CreateDocumentOperation
 
 changeset = ChangeSet(
     plugin_id="example.plugin",
     operations=[
         CreateDocumentOperation(
             title="Team Overview",
-            content="# Team Overview\n\nManaged by WikiOps.",
+            content="# Team Overview\n\nManaged by DocOps.",
         )
     ],
 )
@@ -262,7 +262,7 @@ This keeps planning deterministic and avoids host-specific magic leaking into pl
 ### Example
 
 ```python
-from wikiops_sdk.domain import ExecutionContext
+from docops_sdk.domain import ExecutionContext
 
 ctx = ExecutionContext(
     run_id="run-001",
