@@ -1,4 +1,4 @@
-from wikiops_sdk.contracts.resources import PluginResourceProvider
+from docops_sdk.contracts.resources import PluginResourceProvider
 
 
 class _Resources:

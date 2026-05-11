@@ -2,9 +2,9 @@ from typing import Optional, Protocol, Set, runtime_checkable
 
 from pydantic import BaseModel, Field
 
-from wikiops_sdk.compat import PROVIDER_API_VERSION
-from wikiops_sdk.domain.context import ExecutionContext
-from wikiops_sdk.domain.models import (
+from docops_sdk.compat import PROVIDER_API_VERSION
+from docops_sdk.domain.context import ExecutionContext
+from docops_sdk.domain.models import (
     Asset,
     AssetRef,
     ChangeSet,
@@ -13,7 +13,7 @@ from wikiops_sdk.domain.models import (
     PutAssetOperation,
     ProviderCapability,
 )
-from wikiops_sdk.domain.results import ApplyResult
+from docops_sdk.domain.results import ApplyResult
 
 
 class ProviderSettings(BaseModel):

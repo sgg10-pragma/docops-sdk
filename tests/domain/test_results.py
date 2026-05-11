@@ -1,5 +1,5 @@
-from wikiops_sdk.domain.models import AssetRef, AssetRefKind, DocumentRef, RefKind
-from wikiops_sdk.domain.results import ApplyResult, AppliedOperationResult, OperationStatus
+from docops_sdk.domain.models import AssetRef, AssetRefKind, DocumentRef, RefKind
+from docops_sdk.domain.results import ApplyResult, AppliedOperationResult, OperationStatus
 
 
 def _make_ref() -> DocumentRef:

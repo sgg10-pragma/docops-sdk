@@ -1,5 +1,5 @@
-from wikiops_sdk.domain.context import ExecutionContext
-from wikiops_sdk.domain.models import Document, DocumentRef, RefKind
+from docops_sdk.domain.context import ExecutionContext
+from docops_sdk.domain.models import Document, DocumentRef, RefKind
 
 
 def _make_ref(alias: str = "root") -> DocumentRef:

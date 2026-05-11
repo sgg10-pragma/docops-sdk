@@ -2,10 +2,10 @@ from typing import Optional, Protocol, Set, Type, runtime_checkable
 
 from pydantic import BaseModel, Field
 
-from wikiops_sdk.compat import PLUGIN_API_VERSION, resolve_plugin_api_version
-from wikiops_sdk.contracts.resources import PluginResourceProvider
-from wikiops_sdk.domain.context import ExecutionContext
-from wikiops_sdk.domain.models import ChangeSet, ProviderCapability
+from docops_sdk.compat import PLUGIN_API_VERSION, resolve_plugin_api_version
+from docops_sdk.contracts.resources import PluginResourceProvider
+from docops_sdk.domain.context import ExecutionContext
+from docops_sdk.domain.models import ChangeSet, ProviderCapability
 
 
 class PluginManifest(BaseModel):

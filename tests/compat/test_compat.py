@@ -1,6 +1,6 @@
 import pytest
 
-import wikiops_sdk.compat as compat
+import docops_sdk.compat as compat
 
 
 @pytest.mark.parametrize(
