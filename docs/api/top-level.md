@@ -1,6 +1,6 @@
 # Top-Level Package API
 
-The top-level package `wikiops_sdk` currently re-exports compatibility helpers and constants.
+The top-level package `docops_sdk` currently re-exports compatibility helpers and constants.
 
 ## Exported Names
 
@@ -26,7 +26,7 @@ The top-level package `wikiops_sdk` currently re-exports compatibility helpers a
 ## Example
 
 ```python
-from wikiops_sdk import ensure_plugin_api_compatible, PLUGIN_ENTRYPOINT_GROUP
+from docops_sdk import ensure_plugin_api_compatible, PLUGIN_ENTRYPOINT_GROUP
 
 ensure_plugin_api_compatible("1.0.0")
 print(PLUGIN_ENTRYPOINT_GROUP)

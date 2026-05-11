@@ -34,7 +34,7 @@ Provider-agnostic version metadata used for optimistic concurrency checks.
 
 ## Entry Point Group
 
-The canonical name used by the host to discover plugins or providers. The SDK reserves `wikiops.plugins` and `wikiops.providers`.
+The canonical name used by the host to discover plugins or providers. The SDK reserves `docops.plugins` and `docops.providers`.
 
 ## ExecutionContext
 
@@ -68,6 +68,6 @@ The SDK mode in which omitted API versions are treated as errors instead of bein
 
 Structured warning attached to a `ChangeSet`.
 
-## WikiOps
+## DocOps
 
 The broader ecosystem that treats documentation as code and aims to automate Markdown-based documentation workflows across multiple wiki platforms.

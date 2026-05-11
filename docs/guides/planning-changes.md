@@ -19,11 +19,11 @@ The current SDK supports three operation types:
 ## Create A Top-Level Document
 
 ```python
-from wikiops_sdk.domain import CreateDocumentOperation
+from docops_sdk.domain import CreateDocumentOperation
 
 operation = CreateDocumentOperation(
     title="Engineering Handbook",
-    content="# Engineering Handbook\n\nManaged by WikiOps.",
+    content="# Engineering Handbook\n\nManaged by DocOps.",
 )
 ```
 
@@ -32,7 +32,7 @@ Use this when the document should be created as a normal document without relyin
 ## Update An Existing Document
 
 ```python
-from wikiops_sdk.domain import UpdateDocumentOperation
+from docops_sdk.domain import UpdateDocumentOperation
 
 operation = UpdateDocumentOperation(
     ref=existing_ref,
@@ -45,7 +45,7 @@ Use this when the target document already exists and should be updated in place.
 ## Update With Optimistic Concurrency
 
 ```python
-from wikiops_sdk.domain import DocumentVersion, UpdateDocumentOperation
+from docops_sdk.domain import DocumentVersion, UpdateDocumentOperation
 
 operation = UpdateDocumentOperation(
     ref=existing_ref,
@@ -59,7 +59,7 @@ This only becomes meaningful when the provider supports `ProviderCapability.VERS
 ## Create A Child Document
 
 ```python
-from wikiops_sdk.domain import CreateChildDocumentOperation
+from docops_sdk.domain import CreateChildDocumentOperation
 
 operation = CreateChildDocumentOperation(
     parent_ref=parent_ref,
@@ -73,10 +73,10 @@ Use this when the hierarchy itself is a meaningful part of the requested mutatio
 ## Build A `ChangeSet`
 
 ```python
-from wikiops_sdk.domain import ChangeSet
+from docops_sdk.domain import ChangeSet
 
 changeset = ChangeSet(
-    plugin_id="wikiops.handbook",
+    plugin_id="acme.handbook",
     operations=[operation],
 )
 ```
@@ -88,10 +88,10 @@ changeset = ChangeSet(
 Plugins can make their plans more useful by attaching warnings and notes.
 
 ```python
-from wikiops_sdk.domain import ChangeSet, NoteMessage, WarningMessage
+from docops_sdk.domain import ChangeSet, NoteMessage, WarningMessage
 
 changeset = ChangeSet(
-    plugin_id="wikiops.handbook",
+    plugin_id="acme.handbook",
     warnings=[
         WarningMessage(
             code="MISSING_SECTION_OWNER",
@@ -122,7 +122,7 @@ def plan(self, ctx):
             CreateChildDocumentOperation(
                 parent_ref=root_ref,
                 child_title="Operations",
-                child_content="# Operations\n\nManaged by WikiOps.",
+                child_content="# Operations\n\nManaged by DocOps.",
             )
         ],
     )

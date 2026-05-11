@@ -1,8 +1,21 @@
 # Compatibility
 
-Compatibility rules are defined in `wikiops_sdk.compat` and re-exported at the top level of the package.
+Compatibility rules are defined in `docops_sdk.compat` and re-exported at the top level of the package.
 
 This module exists so that hosts, plugins, and providers share one compatibility policy instead of duplicating version checks or string literals across repositories.
+
+## Distribution Identity
+
+The SDK is distributed as `docops-sdk` at version `1.0.0`.
+
+| Attribute | Value |
+|-----------|-------|
+| Distribution name | `docops-sdk` |
+| Importable module | `docops_sdk` |
+| Current version | `1.0.0` |
+| Plugin entry-point group | `docops.plugins` |
+| Provider entry-point group | `docops.providers` |
+| Strict-compat env var | `DOCOPS_SDK_STRICT_COMPAT` |
 
 ## Core Constants
 
@@ -25,7 +38,7 @@ These values do different jobs.
 
 ### `SDK_VERSION`
 
-This is the version of the installed `wikiops-sdk` package.
+This is the version of the installed `docops-sdk` package.
 
 When package metadata is unavailable, the SDK falls back to `0.0.0+local`.
 
@@ -57,7 +70,7 @@ The module also supports an `exact` policy for callers that want an exact match.
 
 ## Strict Versus Non-Strict Mode
 
-The SDK supports a strict compatibility mode controlled either explicitly or through the `WIKIOPS_SDK_STRICT_COMPAT` environment variable.
+The SDK supports a strict compatibility mode controlled either explicitly or through the `DOCOPS_SDK_STRICT_COMPAT` environment variable.
 
 ### Non-Strict Mode
 
@@ -100,7 +113,7 @@ Falsy values:
 Hosts should validate compatibility before execution:
 
 ```python
-from wikiops_sdk import ensure_plugin_api_compatible, ensure_provider_api_compatible
+from docops_sdk import ensure_plugin_api_compatible, ensure_provider_api_compatible
 
 ensure_plugin_api_compatible(plugin.manifest.plugin_api_version, strict=True)
 ensure_provider_api_compatible(settings.provider_api_version, strict=True)
@@ -111,7 +124,7 @@ ensure_provider_api_compatible(settings.provider_api_version, strict=True)
 For local developer workflows:
 
 ```python
-from wikiops_sdk import ensure_plugin_api_compatible
+from docops_sdk import ensure_plugin_api_compatible
 
 ensure_plugin_api_compatible(None, strict=False)
 ```
@@ -121,7 +134,7 @@ This allows a plugin to omit the version temporarily while still following the S
 ### Python Runtime Validation
 
 ```python
-from wikiops_sdk import ensure_python_compatible
+from docops_sdk import ensure_python_compatible
 
 ensure_python_compatible()
 ```
@@ -133,7 +146,7 @@ This can be used by a host during startup or by CI checks.
 If a caller wants the normalized effective version, use the resolver helpers:
 
 ```python
-from wikiops_sdk import resolve_plugin_api_version, resolve_provider_api_version
+from docops_sdk import resolve_plugin_api_version, resolve_provider_api_version
 
 plugin_api_version = resolve_plugin_api_version(None, strict=False)
 provider_api_version = resolve_provider_api_version("1.0.0", strict=True)
@@ -156,8 +169,8 @@ Hosts should treat these as explicit signals that an extension or runtime should
 The SDK centralizes the canonical extension discovery groups:
 
 ```python
-PLUGIN_ENTRYPOINT_GROUP = "wikiops.plugins"
-PROVIDER_ENTRYPOINT_GROUP = "wikiops.providers"
+PLUGIN_ENTRYPOINT_GROUP = "docops.plugins"
+PROVIDER_ENTRYPOINT_GROUP = "docops.providers"
 ```
 
 The SDK does not itself perform discovery, but these constants ensure the host and extensions share the same public names.
@@ -173,4 +186,4 @@ That is why the SDK supports both strict validation and a more forgiving local d
 
 ## Caveat
 
-`ProviderSettings` and `PluginManifest` can carry API version information, but those models do not enforce compatibility by themselves. Compatibility is enforced only when callers explicitly use the helpers in `wikiops_sdk.compat`.
+`ProviderSettings` and `PluginManifest` can carry API version information, but those models do not enforce compatibility by themselves. Compatibility is enforced only when callers explicitly use the helpers in `docops_sdk.compat`.
